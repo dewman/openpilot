@@ -1,14 +1,17 @@
 """A startup status burst must not invalidate healthy one-Hz Ford camera CAN."""
 from types import SimpleNamespace
 
+import pytest
+
 from opendbc.car import Bus
 from opendbc.car.ford.carstate import CarState
 from opendbc.car.ford.values import CAR
 from opendbc.can import CANPacker
 
 
-def test_ipma_burst_then_one_hz_and_genuine_timeout():
-  cp = SimpleNamespace(carFingerprint=CAR.FORD_F_150_MK14, flags=0, safetyConfigs=[None])
+@pytest.mark.parametrize("platform", (CAR.FORD_F_150_MK14, CAR.FORD_F_150_RAPTOR_MK3))
+def test_ipma_burst_then_one_hz_and_genuine_timeout(platform):
+  cp = SimpleNamespace(carFingerprint=platform, flags=0, safetyConfigs=[None])
   parser = CarState.get_can_parsers(cp, None)[Bus.cam]
   packer = CANPacker(parser.dbc_name)
   bus = parser.bus

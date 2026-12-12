@@ -159,7 +159,7 @@ class CarState(CarStateBase, MadsCarState):
   @staticmethod
   def get_can_parsers(CP, CP_SP):
     # BluePilot: the captured F-150 startup burst is not its steady status rate.
-    camera_messages = [("IPMA_Data", 1)] if CP.carFingerprint == CAR.FORD_F_150_MK14 else []
+    camera_messages = [("IPMA_Data", 1)] if CP.carFingerprint in (CAR.FORD_F_150_MK14, CAR.FORD_F_150_RAPTOR_MK3) else []
     # End BluePilot
     return {
       Bus.pt: CANParser(DBC[CP.carFingerprint][Bus.pt], [], CanBus(CP).main),

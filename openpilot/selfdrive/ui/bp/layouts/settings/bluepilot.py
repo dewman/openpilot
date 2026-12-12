@@ -28,6 +28,7 @@ from openpilot.selfdrive.ui.bp.lib.dm_icon_style import (
 )
 from openpilot.selfdrive.ui.bp.lib.custom_sound import get_custom_sound_selection
 from opendbc.bluepilot_lateral.core.lateral_curv_ext import PrimaryLateralControl
+from opendbc.bluepilot_lateral.core.values_ext import FORD_PINION_GEOMETRY_INDEX
 from openpilot.selfdrive.ui.bp.onroad.augmented_road_view_bp import GaugeStyle
 
 
@@ -53,11 +54,8 @@ class BluePilotLayout(Widget):
 
   @staticmethod
   def _pinion_yaw_sensor_supported() -> bool:
-    """FORD_EDGE_MK2's pinion sensor only reports a relative angle (see
-    FORD_PINION_GEOMETRY_INDEX in opendbc/sunnypilot/car/ford/values_ext.py) -- the
-    safety/control layers already no-op the toggle there, so grey it out here too rather
-    than leaving a live-looking control that silently does nothing."""
-    return ui_state.CP is None or ui_state.CP.carFingerprint != "FORD_EDGE_MK2"
+    """Use the same platform eligibility as the Ford startup safety configuration."""
+    return ui_state.CP is None or ui_state.CP.carFingerprint in FORD_PINION_GEOMETRY_INDEX
 
   def __init__(self):
     super().__init__()

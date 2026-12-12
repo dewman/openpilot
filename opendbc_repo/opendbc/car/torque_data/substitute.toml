@@ -1,4 +1,7 @@
 legend = ["LAT_ACCEL_FACTOR", "MAX_LAT_ACCEL_MEASURED", "FRICTION"]
+# BluePilot: inherit the F-150 measured lateral-acceleration entry for the Raptor.
+"FORD_F_150_RAPTOR_MK3" = "FORD_F_150_MK14"
+# End BluePilot
 "MAZDA_3" = "MAZDA_CX9_2021"
 "MAZDA_6" = "MAZDA_CX9_2021"
 "MAZDA_CX5" = "MAZDA_CX9_2021"

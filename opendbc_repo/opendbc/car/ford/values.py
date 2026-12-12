@@ -79,8 +79,10 @@ class FordCarDocs(CarDocs):
     if harness == CarHarness.ford_q4:
       self.setup_video = "https://www.youtube.com/watch?v=uUGkH6C_EQU"
 
-    if CP.carFingerprint in (CAR.FORD_F_150_MK14, CAR.FORD_F_150_LIGHTNING_MK1, CAR.FORD_EXPEDITION_MK4):
+    # BluePilot: Raptor uses the same harness installation as the F-150.
+    if CP.carFingerprint in (CAR.FORD_F_150_MK14, CAR.FORD_F_150_RAPTOR_MK3, CAR.FORD_F_150_LIGHTNING_MK1, CAR.FORD_EXPEDITION_MK4):
       self.setup_video = "https://www.youtube.com/watch?v=MewJc9LYp9M"
+    # End BluePilot
 
 
 @dataclass
@@ -156,6 +158,12 @@ class CAR(Platforms):
     [FordCarDocs("Ford F-150 2021-23", "Co-Pilot360 Assist 2.0", hybrid=True)],
     CarSpecs(wheelbase=3.69, steerRatio=17.0),
   )
+  # BluePilot: manually selected 2023 V6 Raptor. Ford specifies a 145.4-inch wheelbase and 17.2:1 ratio.
+  FORD_F_150_RAPTOR_MK3 = FordCANFDPlatformConfig(
+    [FordCarDocs("Ford F-150 Raptor 2023", "Co-Pilot360 Assist 2.0")],
+    CarSpecs(wheelbase=145.4 * 0.0254, steerRatio=17.2),
+  )
+  # End BluePilot
   FORD_F_150_LIGHTNING_MK1 = FordF150LightningPlatform(
     [FordCarDocs("Ford F-150 Lightning 2022-23", "Co-Pilot360 Assist 2.0")],
     CarSpecs(wheelbase=3.70, steerRatio=16.9),

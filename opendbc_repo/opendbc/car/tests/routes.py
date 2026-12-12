@@ -21,6 +21,9 @@ from opendbc.car.mg.values import CAR as MG
 
 # FIXME: add routes for these cars
 non_tested_cars = [
+  # BluePilot: the available Raptor recordings were captured with the generic F-150 profile.
+  FORD.FORD_F_150_RAPTOR_MK3,
+  # End BluePilot
   MOCK.MOCK,
   GM.CADILLAC_ATS,
   GM.HOLDEN_ASTRA,

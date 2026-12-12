@@ -6,6 +6,9 @@ from opendbc.car.ford import fordcan
 from opendbc.car.ford.values import CarControllerParams, FordFlags, CAR
 from opendbc.car.interfaces import CarControllerBase, V_CRUISE_MAX
 from opendbc.bluepilot_lateral.hosts.sunnypilot.lateral import BluePilotLateral  # BluePilot
+# BluePilot: retain the F-150 gain family for the manual Raptor profile.
+from opendbc.sunnypilot.car.ford.bluepilot.lateral import RaptorLateralBP
+# End BluePilot
 
 LongCtrlState = structs.CarControl.Actuators.LongControlState
 VisualAlert = structs.CarControl.HUDControl.VisualAlert
@@ -38,7 +41,10 @@ class CarController(CarControllerBase):
     super().__init__(dbc_names, CP, CP_SP)
     self.packer = CANPacker(dbc_names[Bus.pt])
     self.CAN = fordcan.CanBus(CP)
-    self.bp = BluePilotLateral(CP, CP_SP, self.packer, self.CAN)  # BluePilot
+    # BluePilot: select the host-specific Raptor defaults.
+    lateral = RaptorLateralBP if CP.carFingerprint == CAR.FORD_F_150_RAPTOR_MK3 else BluePilotLateral
+    self.bp = lateral(CP, CP_SP, self.packer, self.CAN)
+    # End BluePilot
 
     self.apply_curvature_last = 0
     self.anti_overshoot_curvature_last = 0
@@ -82,11 +88,13 @@ class CarController(CarControllerBase):
     elif (self.frame % CarControllerParams.STEER_STEP) == 0:
       # Bronco and some other cars consistently overshoot curv requests
       # Apply some deadzone + smoothing convergence to avoid oscillations
-      if self.CP.carFingerprint in (CAR.FORD_BRONCO_SPORT_MK1, CAR.FORD_F_150_MK14):
+      # BluePilot: the manual Raptor profile inherits the F-150 fallback.
+      if self.CP.carFingerprint in (CAR.FORD_BRONCO_SPORT_MK1, CAR.FORD_F_150_MK14, CAR.FORD_F_150_RAPTOR_MK3):
         self.anti_overshoot_curvature_last = anti_overshoot(actuators.curvature, self.anti_overshoot_curvature_last, CS.out.vEgoRaw)
         apply_curvature = self.anti_overshoot_curvature_last
       else:
         apply_curvature = actuators.curvature
+      # End BluePilot
 
       # apply rate limits, curvature error limit, and clip to signal range
       current_curvature = -CS.out.yawRate / max(CS.out.vEgoRaw, 0.1)
