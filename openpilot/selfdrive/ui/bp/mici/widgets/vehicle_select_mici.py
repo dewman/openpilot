@@ -55,6 +55,11 @@ class VehicleMakeSelectMici(NavScroller):
     self._platforms = platforms
     self._on_stack_done = on_stack_done
 
+    if ui_state.params.get("CarPlatformBundle"):
+      auto = BigButtonBP(tr("Automatic vehicle detection"))
+      auto.set_click_callback(self._confirm_automatic)
+      self._scroller.add_widget(auto)
+
     for display_label, make_key in makes_available(platforms):
       btn = BigButtonBP(
         display_label.lower(),
@@ -75,6 +80,15 @@ class VehicleMakeSelectMici(NavScroller):
       on_vehicle_set=self._after_vehicle_set,
     )
     gui_app.push_widget(panel)
+
+  def _confirm_automatic(self):
+    def on_confirmed():
+      if ui_state.is_offroad():
+        ui_state.params.remove("CarPlatformBundle")
+        self._after_vehicle_set()
+
+    icon = gui_app.texture("icons_mici/settings/car_icon.png", 64, 64)
+    gui_app.push_widget(BigConfirmationDialog(tr("slide to\nconfirm"), icon, confirm_callback=on_confirmed))
 
   def _after_vehicle_set(self):
     """User confirmed a vehicle: pop make panel, refresh root screen."""
@@ -117,20 +131,13 @@ class VehicleModelSelectMici(NavScroller):
     def on_confirmed():
       self._apply_vehicle(platform_name)
 
-    title = (
-      tr("slide to\napply now")
-      if ui_state.is_offroad
-      else tr("slide to\napply when offroad")
-    )
-    dlg = BigConfirmationDialog(
-      title,
-      "icons_mici/settings/car_icon.png",
-      red=False,
-      confirm_callback=on_confirmed,
-    )
+    icon = gui_app.texture("icons_mici/settings/car_icon.png", 64, 64)
+    dlg = BigConfirmationDialog(tr("slide to\nconfirm"), icon, confirm_callback=on_confirmed)
     gui_app.push_widget(dlg)
 
   def _apply_vehicle(self, platform_name: str):
+    if not ui_state.is_offroad():
+      return
     data = self._platforms.get(platform_name)
     if not data:
       cloudlog.error(f"Missing car_list entry for {platform_name}")
