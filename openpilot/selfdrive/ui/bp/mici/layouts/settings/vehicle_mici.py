@@ -20,7 +20,7 @@ class VehicleLayoutMici(NavScroller):
       self.set_back_callback(back_callback)
     self._params = Params()
 
-    self.select_vehicle = BigButtonBP(tr("Select vehicle"), icon="icons_mici/settings/device_icon.png")
+    self.select_vehicle = BigButtonBP(tr("Select vehicle"))
     self.select_vehicle.set_click_callback(self._select_vehicle)
     self.select_vehicle.set_enabled(ui_state.is_offroad)
 

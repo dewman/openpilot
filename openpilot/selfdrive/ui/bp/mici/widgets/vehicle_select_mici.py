@@ -16,7 +16,7 @@ from openpilot.common.swaglog import cloudlog
 from openpilot.selfdrive.ui.bp.mici.widgets.button_bp import BigButtonBP
 from openpilot.selfdrive.ui.mici.widgets.dialog import BigConfirmationDialog
 from openpilot.selfdrive.ui.ui_state import ui_state
-from openpilot.system.ui.lib.application import gui_app
+from openpilot.system.ui.lib.application import TextAlignmentVertical, gui_app
 from openpilot.system.ui.lib.multilang import tr
 from openpilot.system.ui.widgets.scroller import NavScroller
 
@@ -42,6 +42,21 @@ def makes_available(platforms: dict) -> list[tuple[str, str]]:
   return [(m, m) for m in makes]
 
 
+class VehicleOptionButtonBP(BigButtonBP):
+  """Give wrapped vehicle names the full text area of a MICI button."""
+
+  LABEL_HORIZONTAL_PADDING = 26
+  LABEL_VERTICAL_PADDING = 16
+
+  def __init__(self, title: str):
+    super().__init__(title)
+    self._label.set_alignment_vertical(TextAlignmentVertical.MIDDLE)
+    available_height = self._rect.height - 2 * self.LABEL_VERTICAL_PADDING
+    width = self._title_width_hint()
+    while self._label.get_content_height(width) > available_height and self._label.font_size > 28:
+      self._label.set_font_size(self._label.font_size - 2)
+
+
 class VehicleMakeSelectMici(NavScroller):
   """Horizontal list of make buttons; opens model list for the chosen make."""
 
@@ -56,16 +71,12 @@ class VehicleMakeSelectMici(NavScroller):
     self._on_stack_done = on_stack_done
 
     if ui_state.params.get("CarPlatformBundle"):
-      auto = BigButtonBP(tr("Automatic vehicle detection"))
+      auto = VehicleOptionButtonBP(tr("Automatic vehicle detection"))
       auto.set_click_callback(self._confirm_automatic)
       self._scroller.add_widget(auto)
 
     for display_label, make_key in makes_available(platforms):
-      btn = BigButtonBP(
-        display_label.lower(),
-        "",
-        "../../sunnypilot/selfdrive/assets/offroad/icon_vehicle.png",
-      )
+      btn = VehicleOptionButtonBP(display_label)
       btn.set_click_callback(lambda mk=make_key: self._open_models(mk))
       self._scroller.add_widget(btn)
 
@@ -117,12 +128,7 @@ class VehicleModelSelectMici(NavScroller):
     self._on_vehicle_set = on_vehicle_set
 
     for name in platform_names:
-      display = name.lower()
-      if len(display) > 42:
-        display = display[:39] + "..."
-      # scroll=False: TICI ConfirmDialog uses margins that break Label wrapping on narrow MICI screens
-      # (near-zero width → one character per line, "eff" column from "...effect...").
-      btn = BigButtonBP(display, "", "../../sunnypilot/selfdrive/assets/offroad/icon_vehicle.png", scroll=False)
+      btn = VehicleOptionButtonBP(name)
       btn.set_click_callback(lambda n=name: self._ask_confirm(n))
       self._scroller.add_widget(btn)
 
