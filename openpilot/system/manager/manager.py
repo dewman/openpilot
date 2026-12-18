@@ -136,11 +136,21 @@ def manager_thread() -> None:
     ignore.append("pandad")
   ignore += [x for x in os.getenv("BLOCK", "").split(",") if len(x) > 0]
 
-  sm = messaging.SubMaster(['deviceState', 'carParams', 'pandaStates'], poll='deviceState')
+  # BluePilot: only the manager may stop the model and planner for an onroad switch
+  from openpilot.common.bluepilot import is_bluepilot
+  bp_switch = None
+  if is_bluepilot():
+    from openpilot.bluepilot.models.switch import ModelSwitchCoordinatorBP, manager_submaster
+    bp_switch = ModelSwitchCoordinatorBP(params, managed_processes)
+    sm = manager_submaster()
+  else:
+    sm = messaging.SubMaster(['deviceState', 'carParams', 'pandaStates'], poll='deviceState')
+  # End BluePilot
   pm = messaging.PubMaster(['managerState'])
 
   params.put_bool("IsOffroad", True, block=True)
-  ensure_running(managed_processes.values(), False, params=params, CP=sm['carParams'], not_run=ignore)
+  processes = bp_switch.managed() if bp_switch else managed_processes  # BluePilot: recover interrupted switches first
+  ensure_running(processes.values(), False, params=params, CP=sm['carParams'], not_run=ignore)
 
   started_prev = False
   ignition_prev = False
@@ -169,14 +179,16 @@ def manager_thread() -> None:
     # BluePilot: the paired Companion can restart one process while offroad, which ensure_running below starts again,
     # and stop ones until the car starts, which it leaves down
     not_run = ignore
-    from openpilot.common.bluepilot import is_bluepilot
+    if bp_switch is not None:
+      bp_switch.update(sm)
+      processes = bp_switch.managed()
     if is_bluepilot():
       from openpilot.bluepilot.system.manager.companion_restart import handle_request, held_stopped
       handle_request(params, managed_processes, started)
       not_run = ignore + held_stopped(params, managed_processes, started)
     # End BluePilot
 
-    ensure_running(managed_processes.values(), started, params=params, CP=sm['carParams'], not_run=not_run)  # BluePilot: was not_run=ignore
+    ensure_running(processes.values(), started, params=params, CP=sm['carParams'], not_run=not_run)  # BluePilot: was not_run=ignore
 
     running = ' '.join("{}{}\u001b[0m".format("\u001b[32m" if p.proc.is_alive() else "\u001b[31m", p.name)
                        for p in managed_processes.values() if p.proc)

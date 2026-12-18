@@ -23,6 +23,10 @@ def main():
   Runs every 10 seconds and checks for a stale qcom model cache.
   """
   params, failed, native, spawn = Params(), set(), set(), multiprocessing.get_context("spawn")
+  # BluePilot: serialize Favorite preparation with the selected model's GPU worker
+  from openpilot.common.bluepilot import is_bluepilot
+  retry_at = {}
+  # End BluePilot
   while True:
     bundle = get_selected_bundle(params, "qcom")
     path = os.path.join(Paths.model_root(), bundle.models[0].artifact.fileName) if bundle and bundle.models else ""
@@ -35,6 +39,11 @@ def main():
         if not cache_is_fresh(path):
           cloudlog.error(f"model cache warmup failed for {path} with exit code {worker.exitcode}")
           failed.add(attempt)
+    # BluePilot: prepare downloaded Favorites without changing the selected model
+    if is_bluepilot():
+      from openpilot.bluepilot.models.warmup import prepare_favorites
+      prepare_favorites(params, spawn, retry_at)
+    # End BluePilot
     time.sleep(10)
 
 

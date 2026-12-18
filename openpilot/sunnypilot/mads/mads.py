@@ -215,6 +215,15 @@ class ModularAssistiveDrivingSystem:
 
     self.update_events(CS)
 
+    # BluePilot: disallow automatic lateral engagement during model handover
+    switch = getattr(self.selfdrive, 'bp_model_switch', None)
+    if switch is not None and switch.blocked is True:
+      self.state_machine.state = State.disabled
+      self.enabled = self.active = False
+      self.selfdrive.enabled_prev = self.selfdrive.enabled
+      return
+    # End BluePilot
+
     if not self.CP.passive and self.selfdrive.initialized:
       self.enabled, self.active = self.state_machine.update()
 

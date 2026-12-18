@@ -43,6 +43,33 @@ class TestMiciOnroadSettings(OpenpilotTestCase):
     view._content_rect = MICI_RECT
     return view
 
+  def test_swipe_down_opens_bluepilot_once_and_reopens_after_dismissal(self):
+    from openpilot.selfdrive.ui.bp.mici.layouts.settings.bluepilot import BluePilotLayoutMici
+    from openpilot.system.ui.lib.application import MouseEvent, MousePos
+    view = self._road_view()
+
+    def swipe(dx, dy):
+      view._swipe_detector._handle_mouse_event(MouseEvent(MousePos(100, 30), 0, True, False, True, 0.0))
+      view._swipe_detector._handle_mouse_event(MouseEvent(MousePos(100 + dx, 30 + dy), 0, False, True, False, 0.1))
+
+    with mock.patch.object(self.ui_state, "started", False), mock.patch.object(gui_app, "_nav_stack", [view]) as stack, \
+         mock.patch("openpilot.selfdrive.ui.bp.mici.layouts.settings.bluepilot.WifiManager"):
+      swipe(0, 120)
+      self.ui_state.started = True
+      swipe(0, 45)
+      swipe(150, 100)
+      self.assertEqual(stack, [view])
+      swipe(10, 120)
+      panel = stack[-1]
+      self.assertIsInstance(panel, BluePilotLayoutMici)
+      self.assertTrue({"lat. tuning", "long. tuning"} <= {getattr(item, "text", "") for item in panel._scroller.items})
+      swipe(10, 120)
+      self.assertEqual(stack, [view, panel])
+      gui_app.pop_widgets_to(view, instant=True)
+      swipe(10, 120)
+      self.assertEqual(stack, [view, panel])
+      gui_app.pop_widget()
+
   def _fade_draws(self, view) -> int:
     with mock.patch.object(rl, "draw_texture_ex") as draw:
       view._draw_bottom_fade()

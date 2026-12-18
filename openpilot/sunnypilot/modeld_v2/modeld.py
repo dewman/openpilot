@@ -29,7 +29,7 @@ from msgq.visionipc import VisionIpcClient, VisionBuf
 from opendbc.car.car_helpers import get_demo_car_params
 from openpilot.common.swaglog import cloudlog
 # BluePilot: crash reporting; does nothing when it can't run
-from openpilot.common.bluepilot import sentry
+from openpilot.common.bluepilot import is_bluepilot, sentry
 # End BluePilot
 from openpilot.common.params import Params
 from openpilot.common.hardware.usb import cable_connected
@@ -97,13 +97,13 @@ class ModelState(ModelStateBase):
   inputs: dict[str, np.ndarray]
   prev_desire: np.ndarray
 
-  def __init__(self, cam_w: int, cam_h: int, chestnut: bool = False):
+  def __init__(self, cam_w: int, cam_h: int, chestnut: bool = False, model_bundle=None):  # BluePilot: offroad Favorite warmup
     ModelStateBase.__init__(self)
 
     env_pkl = os.environ.get('COMBINED_MODEL_PKL')
     if env_pkl and os.path.exists(env_pkl):
       model_bundle = None
-    else:
+    elif model_bundle is None or not is_bluepilot():  # BluePilot: use the supplied bundle only in the warmup child
       model_bundle = get_active_bundle(chestnut=chestnut)
     self.generation = model_bundle.generation if model_bundle is not None else None
     overrides = {override.key: override.value for override in model_bundle.overrides} if model_bundle else {}
@@ -333,13 +333,16 @@ def main(demo=False):
     loader.start()
     loader.join(BIG_MODEL_TIMEOUT)
     model = big_model
-    if model is None and not params.get_bool("ChestnutRetry"):
+    # BluePilot: manager owns recovery during a model switch. Do not cycle the entire onroad stack.
+    switching = is_bluepilot() and params.get("BPModelSwitchTransaction") is not None
+    if model is None and not params.get_bool("ChestnutRetry") and not switching:
       # a crank can cut the chestnut power during the load, retry once with an onroad cycle
       cloudlog.error("big model load failed, cycling onroad to retry")
       params.put_bool("ChestnutRetry", True)
       params.put_bool("OnroadCycleRequested", True)
     else:
       params.put_bool("ChestnutActive", model is not None)
+    # End BluePilot
 
   small_model = ModelState(cam_w=cam_w, cam_h=cam_h, chestnut=False) if model is None or CHESTNUT else None
   if model is None:

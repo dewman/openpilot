@@ -88,9 +88,14 @@ class SettingsLayoutSP(OP.SettingsLayout):
 
     # BluePilot: BluePilot settings button, after models and the next stock item
     if is_bluepilot():
-      bp_panel = BluePilotLayoutMici(back_callback=gui_app.pop_widget)
+      # NavWidget already pops the panel. Only close Settings too when it opened the panel.
+      def close_settings():
+        if gui_app.widget_in_stack(self):
+          gui_app.pop_widget()
+
+      self.bluepilot_panel = BluePilotLayoutMici(back_callback=close_settings)
       bluepilot_btn = BigButtonBP("bluepilot", "", gui_app.texture(BP_ICON, ICON_SIZE, ICON_SIZE))
-      bluepilot_btn.set_click_callback(lambda: gui_app.push_widget(bp_panel))
+      bluepilot_btn.set_click_callback(lambda: gui_app.push_widget(self.bluepilot_panel))
       items.insert(3, bluepilot_btn)
       software_panel = SoftwareLayoutMiciBP()
       for item in items:

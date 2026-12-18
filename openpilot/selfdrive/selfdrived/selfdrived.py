@@ -208,6 +208,8 @@ class SelfdriveD:
 
     # BluePilot: BluePilot's onroad events, and JetLink's swap events (built once, link on or off)
     self.events_bp = EventsBP()
+    from openpilot.bluepilot.models.engagement import ModelSwitchEngagementBP
+    self.bp_model_switch = ModelSwitchEngagementBP(self.params) if is_bluepilot() else None
     self.events_bp_prev = []
     self.jetlink = JetlinkEvents()
     # End BluePilot
@@ -615,6 +617,10 @@ class SelfdriveD:
 
   def data_sample(self):
     _car_state = messaging.recv_one(self.car_state_sock)
+    # BluePilot: relay actual carState samples only, never the timeout fallback
+    if self.bp_model_switch is not None:
+      self.bp_model_switch.observe_car_state(_car_state)
+    # End BluePilot
     CS = _car_state.carState if _car_state else self.CS_prev
 
     self.sm.update(0)
@@ -713,6 +719,10 @@ class SelfdriveD:
     ss_sp_msg = messaging.new_message('selfdriveStateSP')
     ss_sp_msg.valid = True
     ss_sp = ss_sp_msg.selfdriveStateSP
+    # BluePilot: acknowledge the model handover interlock
+    if self.bp_model_switch is not None:
+      self.bp_model_switch.populate_state(ss_sp)
+    # End BluePilot
     mads = ss_sp.mads
     mads.state = self.mads.state_machine.state
     mads.enabled = self.mads.enabled
@@ -748,6 +758,10 @@ class SelfdriveD:
   def step(self):
     CS = self.data_sample()
     self.update_events(CS)
+    # BluePilot: apply the same interlock before both engagement state machines
+    if self.bp_model_switch is not None:
+      self.bp_model_switch.update(CS, self.events)
+    # End BluePilot
     if not self.CP.passive and self.initialized:
       self.enabled, self.active = self.state_machine.update(self.events)
     if not self.CP.notCar:
@@ -772,6 +786,10 @@ class SelfdriveD:
         self.personality = self._personality_param = personality
 
       self.mads.read_params()
+      # BluePilot: keep model switch disk reads off the control loop
+      if self.bp_model_switch is not None:
+        self.bp_model_switch.refresh()
+      # End BluePilot
       time.sleep(0.1)
 
   def run(self):
