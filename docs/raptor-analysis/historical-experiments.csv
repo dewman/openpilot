@@ -1,0 +1,29 @@
+experiment,evidence,method,model_or_candidate,baseline,comparison,metric,baseline_value,comparison_value,qualification
+SEP-DELAY,H,physical_observational,SC,software_0.11_plus_actuator_0.22,software_0.16_plus_actuator_0.22,steering_band_rms_deg,0.55,0.7,no clear yaw improvement; opposite direction and different speed
+SEP-DELAY,H,physical_observational,SC,total_delay_0.33,total_delay_0.38,ford_yaw_band_rms_deg_s,0.137,0.142,0.1-0.4 Hz; 55.7 versus 52.1 mph
+SEP-DELAY,H,physical_observational,SC,total_delay_0.33,total_delay_0.38,imu_yaw_band_rms_deg_s,0.148,0.146,0.1-0.4 Hz; not a calibrated actuator-delay comparison
+SEP-MODEL-ROAD,H,physical_observational,CD210_to_WD40,CD210,WD40,steering_band_rms_deg,0.631,0.321,about 51 mph; opposite direction
+SEP-MODEL-ROAD,H,physical_observational,CD210_to_WD40,CD210,WD40,yaw_band_rms_deg_s,0.146,0.077,0.1-0.4 Hz; no independent lane truth
+SEP-HIGH-GAIN,H,physical_observational,CD210_reference,low_high_damping_0.85_1.00_1.00,0.85_1.25_1.05,lateral_accel_proxy_band_rms_mps2,0.0564,0.0565,51 versus 54 mph; multiple confounders
+SEP-STIFFNESS,H,recorded_input_calculation,recorded,factor_1.0,factor_0.9_0.8_0.7_0.6,updates_with_changed_postclip_request,0,0,6099 updates; feedback changes but deviation limiter does not bind
+SEP-PR191,H,recorded_input_calculation,SC,blend_0.5,planner_only,slow_command_rms_ratio_outbound,1,1.028,planner/prediction correlation 0.992
+SEP-PR191,H,recorded_input_calculation,SC,blend_0.5,planner_only,slow_command_rms_ratio_return,1,1.031,frozen future motion
+SEP-MODELS,H,recorded_input_model_replay,SC,SC,same_three_clips,mean_slow_request_amplitude_ratio,1,1.0,three clips; exact artifact hashes and per-clip spread missing
+SEP-MODELS,H,recorded_input_model_replay,North Dakota v2,SC,same_three_clips,mean_slow_request_amplitude_ratio,1,0.5900000000000001,three clips; exact artifact hashes and per-clip spread missing
+SEP-MODELS,H,recorded_input_model_replay,Duck Amigo,SC,same_three_clips,mean_slow_request_amplitude_ratio,1,0.61,three clips; exact artifact hashes and per-clip spread missing
+SEP-MODELS,H,recorded_input_model_replay,WD40,SC,same_three_clips,mean_slow_request_amplitude_ratio,1,0.6699999999999999,three clips; exact artifact hashes and per-clip spread missing
+SEP-MODELS,H,recorded_input_model_replay,Filet o Fish,SC,same_three_clips,mean_slow_request_amplitude_ratio,1,0.76,three clips; exact artifact hashes and per-clip spread missing
+SEP-MODELS,H,recorded_input_model_replay,Notre Dame,SC,same_three_clips,mean_slow_request_amplitude_ratio,1,0.77,three clips; exact artifact hashes and per-clip spread missing
+SEP-MODELS,H,recorded_input_model_replay,North Nevada v2,SC,same_three_clips,mean_slow_request_amplitude_ratio,1,1.08,three clips; exact artifact hashes and per-clip spread missing
+SEP-MODELS,H,recorded_input_model_replay,CD210,SC,same_three_clips,mean_slow_request_amplitude_ratio,1,1.12,three clips; exact artifact hashes and per-clip spread missing
+SEP-MODELS,H,recorded_input_model_replay,TCPv3,SC,same_three_clips,mean_slow_request_amplitude_ratio,1,1.22,three clips; exact artifact hashes and per-clip spread missing
+SEP-MODELS-INCOMPLETE,H,recorded_input_model_replay,OP Model 10 V3,SC,first_clip_only,slow_request_amplitude_ratio,1,0.98,one complete clip; interrupted; not comparable to three-clip averages
+SEP-HEIGHT,H,recorded_input_model_replay,North Nevada v2,owner_measured_height,model_mean_prediction,height_m,1.73,1.523,800 scored frames; same unmodified video; no causal height injection
+SEP-HEIGHT,H,recorded_input_model_replay,SC,owner_measured_height,model_mean_prediction,height_m,1.73,1.479,800 scored frames; same unmodified video; no causal height injection
+SEP-HEIGHT,H,recorded_input_model_replay,Dark Souls v2,owner_measured_height,model_mean_prediction,height_m,1.73,1.479,800 scored frames; same unmodified video; no causal height injection
+SEP-HEIGHT,H,recorded_input_model_replay,WD40,owner_measured_height,model_mean_prediction,height_m,1.73,1.383,800 scored frames; same unmodified video; no causal height injection
+SEP-HEIGHT,H,recorded_input_model_replay,Duck Amigo,owner_measured_height,model_mean_prediction,height_m,1.73,1.383,800 scored frames; same unmodified video; no causal height injection
+SEP-SYNTH96,T/H,synthetic_closed_loop,notch,stable_baseline_plants,candidate,median_tracking_rms_ratio,1,1.34,74 stable baseline plants; 13 made unstable; worst stable ratio 5.47; arbitrary grid
+SEP-SYNTH96,T/H,synthetic_closed_loop,basic_lead,stable_baseline_plants,candidate,median_tracking_rms_ratio,1,0.64,74 stable baseline plants; 0 made unstable; worst stable ratio 1.23; arbitrary grid
+SEP-SYNTH96,T/H,synthetic_closed_loop,feedback,stable_baseline_plants,candidate,median_tracking_rms_ratio,1,0.98,74 stable baseline plants; 0 made unstable; worst stable ratio 2.74; arbitrary grid
+SEP-SYNTH96,T/H,synthetic_closed_loop,mild_bounded_shaped_lead,stable_baseline_plants,candidate,median_tracking_rms_ratio,1,0.81,74 stable baseline plants; 0 made unstable; worst stable ratio 1.09; arbitrary grid

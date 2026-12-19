@@ -1,0 +1,514 @@
+{
+  "captured_epoch": 1797685012.3244367,
+  "device_head": "a6d26476d35e152547326439f2cdfec5f34435ef",
+  "offroad": true,
+  "settings": {
+    "disable_BP_lat_UI": false,
+    "FordPrefFirmwareLateral": false,
+    "enable_human_turn_detection_curv": true,
+    "enable_lane_positioning_curv": false,
+    "enable_lane_full_mode_curv": true,
+    "enable_lane_positioning_ang": false,
+    "enable_lane_full_mode_ang": true,
+    "FordPrefLateralControl": 1,
+    "custom_profile_curv": 0,
+    "lane_change_factor_high_curv": 0.85,
+    "pc_blend_ratio_high_C_UI_curv": 0.4,
+    "pc_blend_ratio_low_C_UI_curv": 0.4,
+    "custom_path_offset_curv": 0.0,
+    "LC_PID_gain_UI_curv": 3.0,
+    "FordLowSpeedFactor_ang": 0.88,
+    "FordHighSpeedFactor_ang": 1.1,
+    "FordHighSpeedDampening_ang": 0.88,
+    "lane_change_factor_high_ang": 1.0,
+    "custom_path_offset_ang": 0.0,
+    "lane_centering_strength_ang": 0.4,
+    "FordPrefSteerAngleCurvature": false,
+    "LagdToggle": true,
+    "LagdToggleDelay": 0.05,
+    "LagdValueCache": 0.31554776430130005,
+    "PlanplusControl": 1.0,
+    "CameraOffset": 0.0,
+    "Blendful": false,
+    "LongitudinalPersonality": 4
+  },
+  "car_params": {
+    "carFingerprint": "FORD_F_150_RAPTOR_MK3",
+    "mass": null,
+    "wheelbase": 3.693160057067871,
+    "steerRatio": 17.200000762939453,
+    "centerToFront": 1.624990463256836,
+    "tireStiffnessFactor": 1.0,
+    "tireStiffnessFrontPerMass": 122.6675796508789,
+    "tireStiffnessRearPerMass": 152.3597869873047,
+    "steerActuatorDelay": 0.20000000298023224,
+    "longitudinalActuatorDelay": 0.15000000596046448,
+    "steerLimitTimer": 1.0,
+    "safetyConfigs": [
+      {
+        "safetyModel": "ford",
+        "deprecated": {
+          "safetyParam": 0,
+          "safetyParam2": 0
+        },
+        "safetyParam": 16387
+      }
+    ],
+    "flags": 3,
+    "openpilotLongitudinalControl": true
+  },
+  "research_processes": [],
+  "pscm": {
+    "strategy": "ML3V-14D003-BC",
+    "data_file": "PL3V-14D007-AB",
+    "calibration": "PL3V-14D004-AA",
+    "from_last_answer": false,
+    "database_match": "StrategyMatch(identity=PscmIdentity(strategy='ML3V-14D003-BC', data_file='PL3V-14D007-AB', calibration='PL3V-14D004-AA', ota_counter='', from_last_answer=False), row=None, reason=\"This steering software is in BluePilot's database, with another data file or calibration\")"
+  },
+  "last_updated_utc": "2026-12-19T13:00:35.341164+00:00",
+  "revision_notes": {
+    "branch": "dmitry-bp-exp",
+    "upstream_baseline": "f0eb2ee3841c48d2a3ae898c6190205df55dbfe1",
+    "upstream_observed": "6350fd7ae9d2287cc903b295b7ca300c936be87d",
+    "bluepilot": "8.0.0",
+    "openpilot_version_macro": "1.0",
+    "sunnypilot_merged_master": "1f7b11eafae9bfd60de1a530bbd30b105ed2b19e",
+    "opendbc_package_version": "0.3.1",
+    "embedded_opendbc_base": "45078210222287c35577fff85d3ec2322824d579",
+    "embedded_opendbc_tree": "f9f27a635aec9946f3c3f145d46bc855173a22e7",
+    "lateral_base": "8105ef845bd7402f624a5edfea087645f2ba8b81",
+    "panda": "c94c58e37faa7a628a4ce2c6f31879c5d7462d84",
+    "tinygrad": "8ece463716190a5ccc93d6a0f3894b97f726eae2",
+    "msgq": "5ae2281f6f2af3b3540eacd37c3365db88638b8d",
+    "rednose": "b0113ffe5e0cd161275c9216351c75ded5230cdc",
+    "jetlink": "5760e709fe57afedd88711c4698dd639947082f8"
+  },
+  "slip_fit": {
+    "windows": {
+      "straight": 97,
+      "stopped": 12,
+      "curve": 11
+    },
+    "yaw_zero_rad_s": [
+      0.0018000000000002458
+    ],
+    "baseline": {
+      "supplied_f150": {
+        "all": {
+          "n": 11,
+          "rmse": 0.00016889423157492297,
+          "mae": 0.00014155930294982558,
+          "bias": -0.00010538958357646111,
+          "p95_abs": 0.0002651798757465708
+        },
+        "highway": {
+          "n": 11,
+          "rmse": 0.00016889423157492297,
+          "mae": 0.00014155930294982558,
+          "bias": -0.00010538958357646111,
+          "p95_abs": 0.0002651798757465708
+        }
+      },
+      "exp2_f150_pinion": {
+        "all": {
+          "n": 11,
+          "rmse": 0.00015285197841240065,
+          "mae": 0.00012922040888309254,
+          "bias": -0.00010073658864323629,
+          "p95_abs": 0.00024385582513753264
+        },
+        "highway": {
+          "n": 11,
+          "rmse": 0.00015285197841240065,
+          "mae": 0.00012922040888309254,
+          "bias": -0.00010073658864323629,
+          "p95_abs": 0.00024385582513753264
+        }
+      },
+      "raptor_geometry_only": {
+        "all": {
+          "n": 11,
+          "rmse": 0.00016968047480589378,
+          "mae": 0.00014232708835200871,
+          "bias": -0.00010578221202642556,
+          "p95_abs": 0.0002661734718502227
+        },
+        "highway": {
+          "n": 11,
+          "rmse": 0.00016968047480589378,
+          "mae": 0.00014232708835200871,
+          "bias": -0.00010578221202642556,
+          "p95_abs": 0.0002661734718502227
+        }
+      }
+    },
+    "fitted": {
+      "Fit ratio 17.0": {
+        "ratio": 17.0,
+        "wheelbase": 3.6931599999999998,
+        "slip": -0.0007119610815458879,
+        "offset": -0.48558959341032015,
+        "jacobian_condition": 2.6452600950822545,
+        "at_bound": false,
+        "in_sample": {
+          "n": 11,
+          "rmse": 5.4437467606883994e-05,
+          "mae": 4.996817947801623e-05,
+          "bias": 1.2047433840256085e-06,
+          "p95_abs": 8.18690263508486e-05
+        },
+        "folds": {},
+        "held_out": null,
+        "held_out_supplied_f150": null,
+        "held_out_exp2_f150_pinion": null,
+        "held_out_60_80": null,
+        "held_out_60_80_supplied_f150": null,
+        "held_out_60_80_exp2_f150_pinion": null,
+        "route_bootstrap_95": null
+      },
+      "Fit ratio 17.2": {
+        "ratio": 17.2,
+        "wheelbase": 3.6931599999999998,
+        "slip": -0.0006935593496492864,
+        "offset": -0.48638613496204497,
+        "jacobian_condition": 2.676296175527176,
+        "at_bound": false,
+        "in_sample": {
+          "n": 11,
+          "rmse": 5.4561746940519305e-05,
+          "mae": 5.008397151609776e-05,
+          "bias": 1.1987686241059932e-06,
+          "p95_abs": 8.202503043319606e-05
+        },
+        "folds": {},
+        "held_out": null,
+        "held_out_supplied_f150": null,
+        "held_out_exp2_f150_pinion": null,
+        "held_out_60_80": null,
+        "held_out_60_80_supplied_f150": null,
+        "held_out_60_80_exp2_f150_pinion": null,
+        "route_bootstrap_95": null
+      },
+      "Joint fit": {
+        "ratio": 8.000000000001112,
+        "wheelbase": 3.6931599999999998,
+        "slip": -0.0024944509132105793,
+        "offset": -0.44796671730122467,
+        "jacobian_condition": 248.0139529261782,
+        "at_bound": true,
+        "in_sample": {
+          "n": 11,
+          "rmse": 4.916133888577855e-05,
+          "mae": 4.471017923805018e-05,
+          "bias": 1.3477551325660473e-06,
+          "p95_abs": 7.459276490577883e-05
+        },
+        "folds": {},
+        "held_out": null,
+        "held_out_supplied_f150": null,
+        "held_out_exp2_f150_pinion": null,
+        "held_out_60_80": null,
+        "held_out_60_80_supplied_f150": null,
+        "held_out_60_80_exp2_f150_pinion": null,
+        "route_bootstrap_95": null
+      }
+    },
+    "sensitivity": {
+      "gps_can_speed_ratio_median": 1.0147481536251446,
+      "imu_can_yaw_correlation": 0.9973466467218063,
+      "imu_minus_can_yaw_rad_s": 0.0016130532897834365,
+      "imu_can_yaw_ratio_median": 1.0003487360346448,
+      "stationary_yaw_bias_adjusted": {
+        "ratio": 17.2,
+        "wheelbase": 3.6931599999999998,
+        "slip": -0.0006936419364144313,
+        "offset": -0.1391518748059097,
+        "jacobian_condition": 2.7930826594736984,
+        "at_bound": false
+      },
+      "speed_scale_sweep": {
+        "0.98": {
+          "ratio": 17.2,
+          "wheelbase": 3.6931599999999998,
+          "slip": -0.0006896222849577585,
+          "offset": -0.4879076465125,
+          "jacobian_condition": 2.624570334752739,
+          "at_bound": false
+        },
+        "1.0": {
+          "ratio": 17.2,
+          "wheelbase": 3.6931599999999998,
+          "slip": -0.0006935593496492864,
+          "offset": -0.48638613496204497,
+          "jacobian_condition": 2.676296175527176,
+          "at_bound": false
+        },
+        "1.02": {
+          "ratio": 17.2,
+          "wheelbase": 3.6931599999999998,
+          "slip": -0.000696664759442174,
+          "offset": -0.48491848120940484,
+          "jacobian_condition": 2.728203758335452,
+          "at_bound": false
+        },
+        "1.0147481536251446": {
+          "ratio": 17.2,
+          "wheelbase": 3.6931599999999998,
+          "slip": -0.0006959248275064515,
+          "offset": -0.4852988070711554,
+          "jacobian_condition": 2.7145570574113265,
+          "at_bound": false
+        }
+      },
+      "below_one_degree_roll_count": 1,
+      "bank_offset_paired": {
+        "n": 11,
+        "raw": {
+          "ratio": 17.2,
+          "wheelbase": 3.6931599999999998,
+          "slip": -0.0006935593496492864,
+          "offset": -0.48638613496204497,
+          "jacobian_condition": 2.676296175527176,
+          "at_bound": false
+        },
+        "bank_only": {
+          "ratio": 17.2,
+          "wheelbase": 3.6931599999999998,
+          "slip": -0.0009347245125696054,
+          "offset": -1.0299826829562835,
+          "jacobian_condition": 2.000579639624797,
+          "at_bound": false
+        },
+        "learned_offset_only": {
+          "ratio": 17.2,
+          "wheelbase": 3.6931599999999998,
+          "slip": -0.000702981055100904,
+          "offset": 0.5607923987343212,
+          "jacobian_condition": 2.67397287924276,
+          "at_bound": false
+        },
+        "combined": {
+          "ratio": 17.2,
+          "wheelbase": 3.6931599999999998,
+          "slip": -0.0009472840632488954,
+          "offset": 0.008821333565780388,
+          "jacobian_condition": 1.9857470740610568,
+          "at_bound": false
+        },
+        "roll_range_deg": [
+          -1.5681621280068565,
+          2.3132738678658944
+        ]
+      },
+      "yaw_reference_paired": {
+        "n": 11,
+        "can": {
+          "ratio": 17.2,
+          "wheelbase": 3.6931599999999998,
+          "slip": -0.0006935593496492864,
+          "offset": -0.48638613496204497,
+          "jacobian_condition": 2.676296175527176,
+          "at_bound": false
+        },
+        "imu": {
+          "ratio": 17.2,
+          "wheelbase": 3.6931599999999998,
+          "slip": -0.0006524899220450025,
+          "offset": -0.830891108760307,
+          "jacobian_condition": 2.624418643430456,
+          "at_bound": false
+        }
+      },
+      "yaw_lag": {
+        "-0.15": {
+          "n": 10,
+          "zero": {
+            "ratio": 17.2,
+            "wheelbase": 3.6931599999999998,
+            "slip": -0.0006853823663124205,
+            "offset": -0.4663198749413499,
+            "jacobian_condition": 2.628069552259305,
+            "at_bound": false
+          },
+          "shifted": {
+            "ratio": 17.2,
+            "wheelbase": 3.6931599999999998,
+            "slip": -0.000685540150248325,
+            "offset": -0.4717446933108105,
+            "jacobian_condition": 2.6253569174355533,
+            "at_bound": false
+          }
+        },
+        "0.15": {
+          "n": 11,
+          "zero": {
+            "ratio": 17.2,
+            "wheelbase": 3.6931599999999998,
+            "slip": -0.0006935593496492864,
+            "offset": -0.48638613496204497,
+            "jacobian_condition": 2.676296175527176,
+            "at_bound": false
+          },
+          "shifted": {
+            "ratio": 17.2,
+            "wheelbase": 3.6931599999999998,
+            "slip": -0.0006980605446814487,
+            "offset": -0.4906363595810721,
+            "jacobian_condition": 2.6761888230253033,
+            "at_bound": false
+          }
+        }
+      }
+    },
+    "offset_only_baseline": {
+      "fit": {
+        "ratio": 17.0,
+        "wheelbase": 3.69,
+        "slip": -0.00045455,
+        "offset": -0.6125517708284276,
+        "jacobian_condition": 1.0,
+        "at_bound": false
+      },
+      "in_sample": {
+        "n": 11,
+        "rmse": 0.00013275948876896108,
+        "mae": 0.00011734499804267724,
+        "bias": 6.114889068516161e-06,
+        "p95_abs": 0.00020597872101696813
+      }
+    },
+    "curve_route_count": 1,
+    "speed_band_window_counts": {
+      "15-35": 0,
+      "35-50": 0,
+      "50-60": 0,
+      "60-70": 0,
+      "70-80": 11,
+      "80-95": 0
+    },
+    "straight_angle_deg_by_anonymous_route": [
+      -0.2749999999999204,
+      -0.09999999999990905,
+      -0.3999999999998636,
+      0.05000000000006821
+    ]
+  },
+  "source_artifacts": {
+    "investigations/2026-12-12-raptor-pinion-fit/results.json": "9417619b1ed4f25e2b8714eb112962fb73d8d5c1ad715a6173f444e6f4e3233c",
+    "investigations/2026-12-12-raptor-pinion-fit/report.md": "b84c15070150abbb7c43fd7f9f25bdb3b10beec795f3246cf4c625a9d8c049e8",
+    "investigations/2026-12-12-raptor-pinion-fit/windows.csv": "942e06c07d9083a0076971b94748770d30fc75c25c28a892cd954947b2d9df63"
+  },
+  "paired_model_results": [
+    {
+      "models": [
+        "WMIV12",
+        "C210M"
+      ],
+      "case": "night-lead-left-01",
+      "frames": 1106,
+      "accel_difference_mps2": {
+        "mean_abs": 0.00044286904678045086,
+        "p95_abs": 0.001227099448442459,
+        "max_abs": 0.003361344337463379
+      },
+      "two_second_speed_change_difference_mph": {
+        "mean_abs": 0.003248403367933626,
+        "p95_abs": 0.013299035333926752,
+        "max_abs": 0.033317809132815054
+      },
+      "should_stop_disagreements": 0
+    },
+    {
+      "models": [
+        "WMIV12",
+        "C210M"
+      ],
+      "case": "night-stop-sign-01",
+      "frames": 566,
+      "accel_difference_mps2": {
+        "mean_abs": 0.0005851752674305819,
+        "p95_abs": 0.0022596148774027824,
+        "max_abs": 0.003572821617126465
+      },
+      "two_second_speed_change_difference_mph": {
+        "mean_abs": 0.0037421138708178367,
+        "p95_abs": 0.012083562478618763,
+        "max_abs": 0.04224319016398421
+      },
+      "should_stop_disagreements": 0
+    },
+    {
+      "models": [
+        "SCARAB",
+        "CCM"
+      ],
+      "case": "night-lead-left-01",
+      "frames": 1106,
+      "accel_difference_mps2": {
+        "mean_abs": 0.0,
+        "p95_abs": 0.0,
+        "max_abs": 0.0
+      },
+      "two_second_speed_change_difference_mph": {
+        "mean_abs": 0.0,
+        "p95_abs": 0.0,
+        "max_abs": 0.0
+      },
+      "should_stop_disagreements": 0
+    },
+    {
+      "models": [
+        "SCARAB",
+        "CCM"
+      ],
+      "case": "night-stop-sign-01",
+      "frames": 566,
+      "accel_difference_mps2": {
+        "mean_abs": 0.0,
+        "p95_abs": 0.0,
+        "max_abs": 0.0
+      },
+      "two_second_speed_change_difference_mph": {
+        "mean_abs": 0.0,
+        "p95_abs": 0.0,
+        "max_abs": 0.0
+      },
+      "should_stop_disagreements": 0
+    }
+  ],
+  "evidence_status": "Live settings/source inspection; retained December artifacts; September measurements recovered from session outputs, not independently rerun.",
+  "synthetic_study": {
+    "evidence": "Recovered session report and public generating commands; no rerun",
+    "frequency_hz": [
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "damping_ratio": [
+      0.4,
+      0.7,
+      1.0
+    ],
+    "actuator_time_constant_s": [
+      0.1,
+      0.25
+    ],
+    "pure_delay_s": [
+      0.05,
+      0.15,
+      0.25,
+      0.35
+    ],
+    "sample_hz": 20,
+    "initial_error_m": 0.1,
+    "duration_s": 60,
+    "score_interval_s": [
+      2,
+      30
+    ],
+    "cases": 96,
+    "stable_baselines": 74,
+    "raw_per_case_results_available": false
+  }
+}
