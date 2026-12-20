@@ -10,6 +10,7 @@ from openpilot.selfdrive.ui.bp.mici.widgets.button_bp import (
 from openpilot.selfdrive.ui.bp.mici.widgets.preferred_network_select import PreferredNetworkSelectMici
 from openpilot.selfdrive.ui.bp.mici.widgets.connect_backend_select import ConnectBackendSelectMici
 from bluepilot.backend_switch import BACKEND_LABELS, BACKENDS
+from openpilot.selfdrive.ui.layouts.settings.common import restart_needed_callback
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.bluepilot.selfdrive.car.ford_lateral_support import tuning_grayed
 from openpilot.system.ui.lib.application import gui_app
@@ -50,7 +51,13 @@ class DrivingMenuMici(NavScroller):
     lat_btn.set_click_callback(lambda: gui_app.push_widget(lat_panel))
     long_btn.set_click_callback(lambda: gui_app.push_widget(long_panel))
     models_btn.set_click_callback(lambda: gui_app.push_widget(models))
-    self._scroller.add_widgets([lat_btn, long_btn, models_btn])
+    self._enable_sunnypilot = BigParamControlBP(tr("Enable sunnypilot"), "OpenpilotEnabledToggle", toggle_callback=restart_needed_callback)
+    self._enable_sunnypilot.set_enabled(lambda: not ui_state.engaged)
+    self._scroller.add_widgets([lat_btn, long_btn, models_btn, self._enable_sunnypilot])
+
+  def show_event(self):
+    super().show_event()
+    self._enable_sunnypilot.refresh()
 
 
 class BluePilotLayoutMici(NavScroller):

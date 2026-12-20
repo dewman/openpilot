@@ -62,7 +62,7 @@ class TestMiciOnroadSettings(OpenpilotTestCase):
       swipe(10, 120)
       panel = stack[-1]
       self.assertIsInstance(panel, DrivingMenuMici)
-      self.assertEqual([item.text for item in panel._scroller.items], ["Lat", "Long", "Models"])
+      self.assertEqual([item.text for item in panel._scroller.items], ["Lat", "Long", "Models", "Enable sunnypilot"])
       swipe(10, 120)
       self.assertEqual(stack, [view, panel])
       gui_app.pop_widgets_to(view, instant=True)
@@ -78,7 +78,14 @@ class TestMiciOnroadSettings(OpenpilotTestCase):
     with mock.patch.object(self.ui_state, "started", True), mock.patch.object(gui_app, "push_widget") as push:
       view._on_swipe_down()
       menu = push.call_args.args[0]
-      for button, target in zip(menu._scroller.items, (settings.lat_panel, settings.long_panel, models), strict=True):
+      *buttons, toggle = menu._scroller.items
+      self.assertEqual(toggle.param, "OpenpilotEnabledToggle")
+      with mock.patch.object(type(self.ui_state), "engaged", new_callable=mock.PropertyMock) as engaged:
+        engaged.return_value = True
+        self.assertFalse(toggle.enabled)
+        engaged.return_value = False
+        self.assertTrue(toggle.enabled)
+      for button, target in zip(buttons, (settings.lat_panel, settings.long_panel, models), strict=True):
         push.reset_mock()
         button._click_callback()
         push.assert_called_once_with(target)
