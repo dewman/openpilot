@@ -36,6 +36,23 @@ class BluePilotBigButton(BigButtonBP):
     return 64
 
 
+class DrivingMenuMici(NavScroller):
+  def __init__(self, settings=None, models=None):
+    super().__init__()
+    if models is None:
+      from openpilot.selfdrive.ui.bp.mici.layouts.models_bp import ModelsLayoutMiciBP
+      models = ModelsLayoutMiciBP()
+    lat_panel = settings.lat_panel if settings is not None else LateralLayoutMici()
+    long_panel = settings.long_panel if settings is not None else LongitudinalLayoutMici()
+    lat_btn = BluePilotBigButton(tr("Lat"), "", bp_icon("curvature"), icon_size=80)
+    long_btn = BluePilotBigButton(tr("Long"), "", bp_icon("gauge"), icon_size=80)
+    models_btn = BluePilotBigButton(tr("Models"), "", "../../sunnypilot/selfdrive/assets/offroad/icon_models.png", icon_size=80)
+    lat_btn.set_click_callback(lambda: gui_app.push_widget(lat_panel))
+    long_btn.set_click_callback(lambda: gui_app.push_widget(long_panel))
+    models_btn.set_click_callback(lambda: gui_app.push_widget(models))
+    self._scroller.add_widgets([lat_btn, long_btn, models_btn])
+
+
 class BluePilotLayoutMici(NavScroller):
   """Top-level BluePilot settings: System items inline, five sub-panels for the rest."""
 
@@ -108,17 +125,17 @@ class BluePilotLayoutMici(NavScroller):
     )
     visuals_btn.set_click_callback(lambda: gui_app.push_widget(visuals_panel))
 
-    long_panel = LongitudinalLayoutMici()
+    self.long_panel = LongitudinalLayoutMici()
     long_btn = BluePilotBigButton(
       tr("long. tuning"), "", bp_icon("gauge"), icon_size=80,
     )
-    long_btn.set_click_callback(lambda: gui_app.push_widget(long_panel))
+    long_btn.set_click_callback(lambda: gui_app.push_widget(self.long_panel))
 
-    lat_panel = LateralLayoutMici()
+    self.lat_panel = LateralLayoutMici()
     lat_btn = BluePilotBigButton(
       tr("lat. tuning"), "", bp_icon("curvature"), icon_size=80,
     )
-    lat_btn.set_click_callback(lambda: gui_app.push_widget(lat_panel))
+    lat_btn.set_click_callback(lambda: gui_app.push_widget(self.lat_panel))
 
     jetlink_panel = JetlinkLayoutMici()
     jetlink_btn = BluePilotBigButton(

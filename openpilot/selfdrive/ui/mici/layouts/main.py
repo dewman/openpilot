@@ -63,10 +63,9 @@ class MiciMainLayout(Scroller):
     # (add_widget wraps its touch callback), then moved from the end to just after home, the first page.
     if is_bluepilot():
       from openpilot.selfdrive.ui.bp.mici.layouts.driving_models_page import DrivingModelsPageMici, keep_page_in_view
-      # Share the settings panel and its Wi-Fi manager with the driving screen shortcut.
-      set_panel = getattr(self._car_onroad_layout, "set_bluepilot_panel", None)
-      if set_panel is not None:
-        set_panel(getattr(self._settings_layout, "bluepilot_panel", None))
+      set_menu = getattr(self._car_onroad_layout, "set_driving_menu", None)
+      if set_menu is not None:
+        set_menu(getattr(self._settings_layout, "bluepilot_panel", None), getattr(self._settings_layout, "models_panel", None))
 
       self._models_page = DrivingModelsPageMici()
       self._models_page.set_rect(rl.Rectangle(0, 0, gui_app.width, gui_app.height))

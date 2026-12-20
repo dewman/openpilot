@@ -43,8 +43,8 @@ class TestMiciOnroadSettings(OpenpilotTestCase):
     view._content_rect = MICI_RECT
     return view
 
-  def test_swipe_down_opens_bluepilot_once_and_reopens_after_dismissal(self):
-    from openpilot.selfdrive.ui.bp.mici.layouts.settings.bluepilot import BluePilotLayoutMici
+  def test_swipe_down_opens_driving_menu_once_and_reopens_after_dismissal(self):
+    from openpilot.selfdrive.ui.bp.mici.layouts.settings.bluepilot import DrivingMenuMici
     from openpilot.system.ui.lib.application import MouseEvent, MousePos
     view = self._road_view()
 
@@ -61,14 +61,27 @@ class TestMiciOnroadSettings(OpenpilotTestCase):
       self.assertEqual(stack, [view])
       swipe(10, 120)
       panel = stack[-1]
-      self.assertIsInstance(panel, BluePilotLayoutMici)
-      self.assertTrue({"lat. tuning", "long. tuning"} <= {getattr(item, "text", "") for item in panel._scroller.items})
+      self.assertIsInstance(panel, DrivingMenuMici)
+      self.assertEqual([item.text for item in panel._scroller.items], ["Lat", "Long", "Models"])
       swipe(10, 120)
       self.assertEqual(stack, [view, panel])
       gui_app.pop_widgets_to(view, instant=True)
       swipe(10, 120)
       self.assertEqual(stack, [view, panel])
       gui_app.pop_widget()
+
+  def test_driving_shortcuts_open_shared_settings_panels(self):
+    view = self._road_view()
+    settings = SimpleNamespace(lat_panel=object(), long_panel=object())
+    models = object()
+    view.set_driving_menu(settings, models)
+    with mock.patch.object(self.ui_state, "started", True), mock.patch.object(gui_app, "push_widget") as push:
+      view._on_swipe_down()
+      menu = push.call_args.args[0]
+      for button, target in zip(menu._scroller.items, (settings.lat_panel, settings.long_panel, models), strict=True):
+        push.reset_mock()
+        button._click_callback()
+        push.assert_called_once_with(target)
 
   def _fade_draws(self, view) -> int:
     with mock.patch.object(rl, "draw_texture_ex") as draw:

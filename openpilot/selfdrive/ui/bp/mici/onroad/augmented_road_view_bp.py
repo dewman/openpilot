@@ -22,7 +22,7 @@ from openpilot.selfdrive.ui.bp.mici.onroad.long_indicator_bp import LongIndicato
 from openpilot.selfdrive.ui.bp.mici.onroad.battery_temp_icon import BatteryTempIcon
 from openpilot.selfdrive.ui.ui_state import ui_state, UIStatus
 from openpilot.selfdrive.ui.bp.lib.ui_debug_logger import bp_ui_log
-from openpilot.selfdrive.ui.bp.mici.layouts.settings.bluepilot import BluePilotLayoutMici
+from openpilot.selfdrive.ui.bp.mici.layouts.settings.bluepilot import DrivingMenuMici
 from openpilot.selfdrive.ui.bp.mici.onroad.rad_racer_mici import RadRacerThemeMici
 from openpilot.selfdrive.ui.bp.mici.onroad.dashboard_mici import DashboardMici
 from openpilot.system.ui.widgets import Widget
@@ -130,7 +130,7 @@ class MiciAugmentedRoadViewBP(MiciCameraViewBP, AugmentedRoadView, BlindspotRend
     self._alert_renderer = MiciAlertRendererBP()
 
     self._model_renderer = ModelRendererBP()
-    self._bluepilot_panel: BluePilotLayoutMici | None = None
+    self._driving_menu: DrivingMenuMici | None = None
     self._swipe_detector = _VerticalSwipeDetector(self._on_swipe_down)
 
     # BluePilot: Rad Racer 8-bit theme (MICI-scaled; no gauge cluster on the small screen)
@@ -138,17 +138,16 @@ class MiciAugmentedRoadViewBP(MiciCameraViewBP, AugmentedRoadView, BlindspotRend
     # BluePilot: Dashboard theme, an instrument panel in place of the road view
     self._dashboard = DashboardMici()
 
-  def set_bluepilot_panel(self, panel: BluePilotLayoutMici | None):
-    self._bluepilot_panel = panel
+  def set_driving_menu(self, settings, models):
+    self._driving_menu = DrivingMenuMici(settings, models)
 
   def _on_swipe_down(self):
     if not ui_state.is_onroad():
       return
-    # Stock settings (SUNNYPILOT_UI=0) have no BluePilot panel to share.
-    if self._bluepilot_panel is None:
-      self._bluepilot_panel = BluePilotLayoutMici(back_callback=lambda: None)
-    if not gui_app.widget_in_stack(self._bluepilot_panel):
-      gui_app.push_widget(self._bluepilot_panel)
+    if self._driving_menu is None:
+      self._driving_menu = DrivingMenuMici()
+    if not gui_app.widget_in_stack(self._driving_menu):
+      gui_app.push_widget(self._driving_menu)
 
   def _handle_mouse_release(self, mouse_pos):
     # BluePilot: suppress click-to-home when a swipe-down was detected by the detector
